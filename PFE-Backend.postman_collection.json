@@ -1,0 +1,148 @@
+{
+    "info": {
+      "name": "PFE Backend API",
+      "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+    },
+    "item": [
+      {
+        "name": "Auth - Login Student",
+        "request": {
+          "method": "POST",
+          "header": [{ "key": "Content-Type", "value": "application/json" }],
+          "body": {
+            "mode": "raw",
+            "raw": "{\n  \"email\": \"student1@pfe.com\",\n  \"password\": \"123456\"\n}"
+          },
+          "url": "{{baseUrl}}/auth/login"
+        }
+      },
+      {
+        "name": "Auth - Login Encadrant Univ",
+        "request": {
+          "method": "POST",
+          "header": [{ "key": "Content-Type", "value": "application/json" }],
+          "body": {
+            "mode": "raw",
+            "raw": "{\n  \"email\": \"univ@pfe.com\",\n  \"password\": \"123456\"\n}"
+          },
+          "url": "{{baseUrl}}/auth/login"
+        }
+      },
+      {
+        "name": "Create Project",
+        "request": {
+          "method": "POST",
+          "header": [
+            { "key": "Authorization", "value": "Bearer {{studentToken}}" },
+            { "key": "Content-Type", "value": "application/json" }
+          ],
+          "body": {
+            "mode": "raw",
+            "raw": "{\n  \"title\": \"New PFE Project\",\n  \"description\": \"Test project from Postman\"\n}"
+          },
+          "url": "{{baseUrl}}/projects"
+        }
+      },
+      {
+        "name": "Add Sprint",
+        "request": {
+          "method": "POST",
+          "header": [
+            { "key": "Authorization", "value": "Bearer {{studentToken}}" },
+            { "key": "Content-Type", "value": "application/json" }
+          ],
+          "body": {
+            "mode": "raw",
+            "raw": "{\n  \"name\": \"Sprint X\",\n  \"startDate\": \"2025-09-20\",\n  \"endDate\": \"2025-09-30\",\n  \"projectId\": 1\n}"
+          },
+          "url": "{{baseUrl}}/sprints"
+        }
+      },
+      {
+        "name": "Add User Story",
+        "request": {
+          "method": "POST",
+          "header": [
+            { "key": "Authorization", "value": "Bearer {{studentToken}}" },
+            { "key": "Content-Type", "value": "application/json" }
+          ],
+          "body": {
+            "mode": "raw",
+            "raw": "{\n  \"title\": \"Implement task flow\",\n  \"description\": \"Student creates tasks\",\n  \"sprintId\": 1\n}"
+          },
+          "url": "{{baseUrl}}/user-stories"
+        }
+      },
+      {
+        "name": "Add Task",
+        "request": {
+          "method": "POST",
+          "header": [
+            { "key": "Authorization", "value": "Bearer {{studentToken}}" },
+            { "key": "Content-Type", "value": "application/json" }
+          ],
+          "body": {
+            "mode": "raw",
+            "raw": "{\n  \"title\": \"Setup DB schema\",\n  \"userStoryId\": 1\n}"
+          },
+          "url": "{{baseUrl}}/tasks"
+        }
+      },
+      {
+        "name": "Update Task Status",
+        "request": {
+          "method": "PATCH",
+          "header": [
+            { "key": "Authorization", "value": "Bearer {{studentToken}}" },
+            { "key": "Content-Type", "value": "application/json" }
+          ],
+          "body": { "mode": "raw", "raw": "{\n  \"status\": \"Done\"\n}" },
+          "url": "{{baseUrl}}/tasks/1/status"
+        }
+      },
+      {
+        "name": "Validate Task (Encadrant Univ)",
+        "request": {
+          "method": "POST",
+          "header": [
+            { "key": "Authorization", "value": "Bearer {{univToken}}" },
+            { "key": "Content-Type", "value": "application/json" }
+          ],
+          "body": {
+            "mode": "raw",
+            "raw": "{\n  \"taskId\": 1,\n  \"status\": true,\n  \"meetingId\": 1\n}"
+          },
+          "url": "{{baseUrl}}/validations"
+        }
+      },
+      {
+        "name": "Upload Report",
+        "request": {
+          "method": "POST",
+          "header": [
+            { "key": "Authorization", "value": "Bearer {{studentToken}}" },
+            { "key": "Content-Type", "value": "application/json" }
+          ],
+          "body": {
+            "mode": "raw",
+            "raw": "{\n  \"projectId\": 1,\n  \"version\": \"v2.0\",\n  \"fileUrl\": \"http://fileserver/report-v2.pdf\",\n  \"notes\": \"Second draft\"\n}"
+          },
+          "url": "{{baseUrl}}/reports"
+        }
+      },
+      {
+        "name": "Dashboard Project 1",
+        "request": {
+          "method": "GET",
+          "header": [{ "key": "Authorization", "value": "Bearer {{studentToken}}" }],
+          "url": "{{baseUrl}}/dashboard/project/1"
+        }
+      }
+    ],
+    "variable": [
+      { "key": "baseUrl", "value": "http://localhost:3000" },
+      { "key": "studentToken", "value": "" },
+      { "key": "univToken", "value": "" }
+    ]
+  }
+  
